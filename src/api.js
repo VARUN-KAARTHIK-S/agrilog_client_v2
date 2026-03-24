@@ -1,7 +1,10 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'https://agrilog-server-v2.onrender.com/api',
+    baseURL: import.meta.env.VITE_API_URL || 
+             (window.location.hostname === 'localhost' 
+                ? 'http://localhost:5000/api' 
+                : 'https://agrilog-server-v2.onrender.com/api'),
 });
 
 // Auth
